@@ -131,3 +131,10 @@ ROM, FFS, MUI, OS libraries, reference manuals and every `.adf`. See
 - **ROM compression:** ZX0 by Einar Saukas, compressed with salvador by Emmanuel
   Marty (updated by Stefan Reinauer), and decoded with salvador's 68000 decoder (zlib licence), in
   `external/salvador`.
+
+## Licence
+
+GPL-3.0-or-later: version 3 of the GNU General Public License, or (at your
+option) any later version. See [LICENSE](LICENSE). The submodules in
+`external/` and the ZX0 decoder in `MCDevice/rom/diag.s` keep their own
+licences, listed above.
