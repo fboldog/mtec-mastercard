@@ -3,4 +3,4 @@
 	url = https://github.com/reinauer/salvador
 [submodule "external/romcdfs"]
 	path = external/romcdfs
-	url = git@github.com:lainejones/romcdfs.git
+	url = https://github.com/lainejones/romcdfs.git
