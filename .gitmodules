@@ -1,3 +1,6 @@
 [submodule "external/salvador"]
 	path = external/salvador
 	url = https://github.com/reinauer/salvador
+[submodule "external/romcdfs"]
+	path = external/romcdfs
+	url = git@github.com:lainejones/romcdfs.git

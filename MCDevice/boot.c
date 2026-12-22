@@ -16,7 +16,7 @@
  * Then a bootable CD in a CD-ROM drive is added as CD0, with the CD01 file
  * system if one is registered by then: from Kickstart (a module such as
  * ODFileSystem's ROM build) or from a disk's RDB, loaded above. Otherwise it
- * gets the small ISO 9660 file system in cdfs.c. The IDs after a "last
+ * gets the small ISO 9660 file system in external/romcdfs. The IDs after a "last
  * disk" are still probed, for CD-ROM drives only.
  */
 #include <devices/hardblocks.h>
@@ -332,7 +332,7 @@ static int same(const UBYTE *a, const char *b, int n)
     return 1;
 }
 
-#include "cdfs.c"
+#include "../external/romcdfs/cdfs.c"
 
 /* A CD that boots: ISO 9660 with "CDTV" or "AMIGA BOOT" as System ID, as on
    CDTV, CD32 and AmigaOS 3.2 CDs (the A4091 ROM boots the same ones). Other
@@ -390,7 +390,7 @@ static void add_cd(struct MCUnit *u, struct FileSysEntry *f, char *name, struct 
         else {
             dn->dn_SegList = cdfs_seglist();
             dn->dn_GlobalVec = -1;
-            dn->dn_StackSize = 4096;
+            dn->dn_StackSize = 8192;        /* what romcdfs asks for */
             dn->dn_Priority = 10;
         }
         AddBootNode(pri, 0, dn, cd);

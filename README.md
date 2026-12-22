@@ -123,7 +123,9 @@ ROM, FFS, MUI, OS libraries, reference manuals and every `.adf`. See
 - **CD boot:** based on the [A4091 software](https://github.com/A4091/a4091-software):
   which CDs boot (a `CDTV` or `AMIGA BOOT` System ID), and taking the CD file
   system from Kickstart or a disk's RDB.
-- **The built-in ISO 9660 file system** (`MCDevice/cdfs.c`): based on
+- **The built-in ISO 9660 file system**:
+  [romcdfs](https://github.com/lainejones/romcdfs) by Ferenc Boldog and Laine Jones
+  (BSD-2-Clause), a submodule in `external/romcdfs`. It started here and is based on
   [ODFileSystem](https://github.com/reinauer/ODFileSystem/) by Stefan Reinauer
   (BSD-2-Clause), cut down to plain ISO 9660 for booting.
 - **ROM compression:** ZX0 by Einar Saukas, compressed with salvador by Emmanuel

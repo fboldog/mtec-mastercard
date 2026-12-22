@@ -82,6 +82,8 @@ ls -l mastercard.device mastercard-irq.device mastercard-sync-irq.device masterc
 # rom/MCROM[-irq]-27C512.bin for the EPROM. Only our own code is in them.
 # The DiagArea (boot code) with the same toolchain; BLOBX = 2 * pack.py's BLOB.
 romas -m68020 --defsym BLOBX=1536 -o rom/diag.o rom/diag.s || exit 1
+# The ROM's CD file system, from the submodule; boot.c includes it.
+[ -f ../external/romcdfs/cdfs.c ] || { echo "external/romcdfs is missing: git submodule update --init"; exit 1; }
 # The ROM's compressor, salvador (ZX0), from the submodule; built here.
 if [ ! -x gen/salvador ] || [ -n "$(find ../external/salvador/src -newer gen/salvador -name '*.c' | head -1)" ]; then
     [ -f ../external/salvador/src/salvador.c ] || { echo "external/salvador is missing: git submodule update --init"; exit 1; }

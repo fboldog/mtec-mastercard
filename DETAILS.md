@@ -589,7 +589,8 @@ polled one 1067. Before compression the interrupt ROM had 254 bytes free.
 A full CD file system doesn't fit: the 3.2 `CDFileSystem` is 32.8 KB, and
 ODFileSystem's ROM build is 30.2 KB, still 27.7 KB with only ISO 9660 enabled
 (about 18.8 KB compressed). The A4091 stores one in its 64 KB EPROM; this card
-reads only 16 KB. So the ROM has its own small one, `MCDevice/cdfs.c`, and
+reads only 16 KB. So the ROM has its own small one,
+[romcdfs](https://github.com/lainejones/romcdfs) in `external/romcdfs`, and
 uses a registered `CD01` file system instead when there is one:
 - **from a disk's RDB:** add `L:CDFileSystem` from the 3.2 Install disk (or
   ODFileSystem) to the RDB of a disk on the card with DosType `0x43443031`
@@ -611,7 +612,11 @@ drive costs nothing, since a command that gets "medium not present" now
 returns at once instead of retrying (also in the disk drivers). After a
 "last disk", the higher IDs are still probed, for CD-ROM drives only.
 
-**The built-in file system** (`cdfs.c`, about 3.8 KB, 2.8 KB packed) is a DOS
+**The built-in file system** (romcdfs, about 3.8 KB, 2.8 KB packed) started as
+`MCDevice/cdfs.c` here and is now shared with GVPSCSI as a submodule. `boot.c`
+includes it, and `MCDevice/cdfs_host.h` gives it the driver's names and call stubs.
+Version 1.1 fixes `SameLock` on empty files and on locks of different discs, opens
+files with `MODE_READWRITE`, and costs about 60 bytes more packed. It is a DOS
 handler process, started by DOS from a seglist that jumps into the driver. It
 reads through mastercard.device with `DoIO`: whole sectors straight into the
 caller's buffer, directories and the ends of reads through one cached sector.
@@ -636,6 +641,14 @@ caller's buffer, directories and the ends of reads through one cached sector.
 - Some of its ISO record handling follows ODFileSystem's `backends/iso9660`
   (BSD-2-Clause, Copyright (c) 2026 Stefan Reinauer); a path's `vol:` or
   `assign:` is skipped and the lock DOS passes kept, as ODFileSystem does.
+
+With romcdfs 1.1 and GCC 16.2 the interrupt ROM packs 22336 bytes into 14741 and has
+875 bytes free (polled 1012). Tested in Amiberry, Kickstart 3.2: all of romcdfs's
+`cdfstest` checks with disc changes pass and the AmigaOS 3.2 CD boots (interrupt
+ROM). With both ROMs the CD's `C/` commands, `workbench.library` and
+`Install3.2.adf` copy correctly, and `List CD0:GlowIconsCollection ALL` gives 2941
+entries. Not yet run on the real card. The results below are from the file system
+before 1.1.
 
 With it the interrupt ROM packed 21450 bytes into 15058 and had 558 bytes free
 (polled 716), before the boot menu's "Boot from" and the better compression.
