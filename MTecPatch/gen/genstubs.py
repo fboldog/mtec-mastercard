@@ -1,7 +1,7 @@
 import re,sys
 N=sys.argv[1]
 want={'exec':('SysBase','FindTask Forbid Permit AllocMem FreeMem WaitPort GetMsg PutMsg ReplyMsg OpenLibrary CloseLibrary SetFunction AddTask FindPort AddPort Wait Signal AllocSignal FindName DoIO OpenDevice CloseDevice ColdReboot Disable Enable CacheClearU TypeOfMem FreeSignal'),
-      'dos':('DOSBase','Open Close Read Write DeleteFile Output IoErr VPrintf VFPrintf PrintFault ReadArgs FreeArgs LockDosList UnLockDosList FindDosEntry DeviceProc Delay')}
+      'dos':('DOSBase','Open Close Read Write Seek Input Flush SetMode IsInteractive WaitForChar DeleteFile Output IoErr VPrintf VFPrintf PrintFault ReadArgs FreeArgs LockDosList UnLockDosList FindDosEntry DeviceProc Delay')}
 # Optional arguments replace the list: lib=Base:Func,Func ...
 if len(sys.argv)>2:
     want={}

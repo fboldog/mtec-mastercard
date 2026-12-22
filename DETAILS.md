@@ -35,6 +35,7 @@ Results from this one setup may not apply to other cards or disks.
 | `MTecPatch/RawTest.c` | Raw checks around 2 GB and 4 GB. **Overwrites unit 0** |
 | `MTecPatch/MTecSync.c` | Sync SCSI experiment, dropped |
 | `MTecPatch/Reboot.c` | Reboots the Amiga |
+| `MTecPatch/More.c` | Small text pager for the test floppies |
 | `MTecPatch/disk/` | Startup scripts for the floppies |
 | `MTecPatch/*.sh` | Program and floppy image builders |
 | `MTecPatch/mkrom.py`, `mkrom.sh` | Builds a boot ROM with the patch inside, by patching the original image |
@@ -42,10 +43,12 @@ Results from this one setup may not apply to other cards or disks.
 | `MTecROM/` | Builds the same boot ROM from source: turns the ROM into assembler source, then assembles it with the patch |
 | `MTecPatch/logs/` | Logs from real hardware |
 | `MTecPatch/sync_scsi_learning.md` | Why sync SCSI was dropped |
-| `MTecDump/` | ROM and RAM dump tool, plus the small `More` pager |
 
 Copyrighted files are not in the repo and must not be added: the M-Tec disks and
 ROM dump, FFS, MUI, OS libraries and every `.adf`. See `.gitignore`.
+
+The ROM dump tool, formerly `MTecDump/`, is now a separate project:
+[RomDump](https://github.com/fboldog/RomDump).
 
 ## Using the patch
 
@@ -689,7 +692,6 @@ Python 3. Set `NDK` if the headers aren't in `~/amiga/AmigaOS/AmigaOS3.2/NDK3.2`
 
 ```sh
 cd MTecPatch && ./build.sh
-cd ../MTecDump && ./build.sh
 ```
 
 ### ROM image
@@ -740,7 +742,6 @@ they stand.
 | `MTecPatch/mkxsysinfo.sh` | `xSysInfo-MTec.adf` | xSysInfo 0.12.0 with the patch and partitions |
 | `MTecPatch/mktools.sh` | `MTecTools.adf` | MasterInstall, MasterMount, SCSIBench, Reboot |
 | `MTecPatch/mksync.sh` | `MTecSync.adf` | Sync SCSI test |
-| `MTecDump/mkadf.sh` | `MTecDump.adf` | ROM dump |
 
 ## Warnings
 

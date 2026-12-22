@@ -6,7 +6,7 @@ A=${1:-MTecTest.adf}; ST=${2:-disk/startup-sequence}
 rm -f "$A"
 xdftool "$A" format MTECTEST ffs + boot install + makedir C + makedir S + makedir L \
     + write "$ST" S/Startup-Sequence \
-    + write MTecPatch C/MTecPatch + write MTecTest C/MTecTest + write CmdTest C/CmdTest + write ../MTecDump/More C/More \
+    + write MTecPatch C/MTecPatch + write MTecTest C/MTecTest + write CmdTest C/CmdTest + write More C/More \
     + write $S/dt/devtest_1.9/devtest C/devtest \
     + write $S/pt/fs20.bin L/pfs3aio + write $S/pt/ffs46.bin L/FFS46 >/dev/null || exit 1
 for c in Assign Copy Date Delete Dir DiskChange Echo EndIf Execute If Info Mount Quit Stack Type Version Wait Why; do

@@ -14,14 +14,13 @@ MTecDump/emu/
 MTecROM/build/
 
 # Build output
-MTecDump/MTecDump
-MTecDump/More
 MTecPatch/MTecPatch
 MTecPatch/MTecTest
 MTecPatch/MTecSync
 MTecPatch/CmdTest
 MTecPatch/RawTest
 MTecPatch/Reboot
+MTecPatch/More
 **/gen/stubs.h
 MCDevice/mastercard.device
 MCDevice/mastercard-irq.device
