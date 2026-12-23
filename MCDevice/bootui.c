@@ -321,7 +321,7 @@ int bootui_show(struct MC *mc)
         }
     }
     labels[nc] = 0;
-    if (nc > 1)
+    if (nc)
         h += fh + 6 + 6;
 
     if (!(g = (struct Gadget *)CreateContext(&glist)))
@@ -343,7 +343,7 @@ int bootui_show(struct MC *mc)
         ng.ng_GadgetID = GID_SKIP;
         g = (struct Gadget *)CreateGadgetA(BUTTON_KIND, g, &ng, gt);
     }
-    if (g && nc > 1) {
+    if (g && nc) {           /* also for a single one: a floppy would go first otherwise */
         struct TagItem ct[] = {
             { GTCY_Labels, (ULONG)labels }, { GTCY_Active, act }, { TAG_DONE, 0 }
         };
@@ -445,7 +445,8 @@ int bootui_show(struct MC *mc)
             }
         }
     }
-    /* The choice boots: mounting gives it the highest boot priority. */
+    /* The choice boots, even with a floppy in the drive: mounting gives it the
+       highest boot priority. */
     if (from && !skip) {
         mc->sel_t = ct[act] + 1;
         mc->sel_k = ck[act];
