@@ -19,10 +19,13 @@ if [ -n "$DOCKER" ]; then
 fi
 # The ROM (boot code, driver and menu) is built with GCC 16.2 from a container;
 # the disk drivers keep the local toolchain their hardware runs validated.
-# ROM_GCC= (empty) builds the ROM locally too.
+# ROM_GCC=folder uses the GCC installed there, without a container;
+# ROM_GCC= (empty) builds the ROM with the local toolchain too.
 : "${ROM_GCC=stefanreinauer/amiga-gcc:gcc-v16.2}"
 romas() {
-    if [ -n "$ROM_GCC" ]; then
+    if [ -d "$ROM_GCC" ]; then
+        "$ROM_GCC/bin/m68k-amigaos-as" "$@"
+    elif [ -n "$ROM_GCC" ]; then
         docker run --rm -u "$(id -u):$(id -g)" -v "$(cd .. && pwd):/w" \
             -w /w/MCDevice "$ROM_GCC" m68k-amigaos-as "$@"
     else
@@ -30,7 +33,9 @@ romas() {
     fi
 }
 romcc() {
-    if [ -n "$ROM_GCC" ]; then
+    if [ -d "$ROM_GCC" ]; then
+        "$ROM_GCC/bin/m68k-amigaos-gcc" -I"$N/Include_H" "$@"
+    elif [ -n "$ROM_GCC" ]; then
         docker run --rm -u "$(id -u):$(id -g)" -v "$(cd .. && pwd):/w" -v "$N:/ndk:ro" \
             -w /w/MCDevice "$ROM_GCC" m68k-amigaos-gcc -I/ndk/Include_H "$@"
     else
