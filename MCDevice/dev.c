@@ -836,8 +836,9 @@ static void dev_beginio(struct IOStdReq *ior __asm("a1"), struct MC *mc __asm("a
 
     ior->io_Message.mn_Node.ln_Type = NT_MESSAGE;
     ior->io_Error = 0;
-    /* The ETD commands fail once the medium changed after iotd_Count. */
-    if (((ior->io_Command & TDF_EXTCOM) || (ior->io_Command & 0xFFF0) == NSCMD_ETD_READ64) &&
+    /* The ETD commands ($80xx, $E00x) fail once the medium changed after iotd_Count.
+       The other new-style commands have bit 15 set too, but no iotd_Count. */
+    if (((ior->io_Command & 0xFF00) == TDF_EXTCOM || (ior->io_Command & 0xFFF0) == NSCMD_ETD_READ64) &&
         (LONG)((struct IOExtTD *)ior)->iotd_Count < (LONG)u->changes) {
         ior->io_Error = TDERR_DiskChanged;
         goto reply;
