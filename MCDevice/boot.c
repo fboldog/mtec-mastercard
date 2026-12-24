@@ -310,6 +310,11 @@ static void add_partitions(struct MC *mc, struct MCUnit *u, struct FileSysResour
             n = 20;
         for (k = 0; k < n; k++)
             pp[4 + k] = pb->pb_Environment[k];
+        /* The CPU moves the data, so any memory will do. With the usual mask for
+           24-bit DMA the FastFileSystem would send data in memory above 16 MB one
+           block at a time through its own buffers. */
+        if (n > DE_MASK)
+            pp[4 + DE_MASK] = 0xFFFFFFFEUL;
         dn = (struct DeviceNode *)MakeDosNode(pp);
         if (!dn)
             continue;
